@@ -51,6 +51,16 @@ Small business owners ask sales questions in Indonesian. The agent writes one SQ
 
 Python · PostgreSQL 17 · SQLGlot · FastAPI · OpenTelemetry · Docker Compose
 
+#### [IDX Report Analyst](https://github.com/ihsanfarabi/idx-report-analyst) · multi-agent vs single-agent reading of annual reports
+
+Answers Indonesian questions about Indonesia Stock Exchange annual reports. Every claim links to a PDF page, a consolidated XBRL fact, or a calculation from those sources. It is a reading aid, not investment advice.
+
+- The same question can run with a lead agent and parallel readers or with one reader, under the same tools and token budget, so the two designs are compared directly.
+- Python checks every quotation against the page and every number against its sources. Calculations use Decimal values resolved from evidence IDs.
+- The evaluation judge matched human labels on **19 of 20** development examples. Of 16 recorded fixture runs, only 3 passed the graders, and the README explains why. Performance on real issuers is not measured yet.
+
+Python · LangGraph · FastAPI · BM25 · OpenTelemetry and Jaeger · SQLite · Docker
+
 ---
 
 **Stack across projects** · Python 3.14 · FastAPI · PostgreSQL · SQLite · LangGraph · MCP · Azure OpenAI · Azure AI Search · OpenRouter · OpenTelemetry and Jaeger · Docker · GitHub Actions · pytest · React
