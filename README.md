@@ -5,9 +5,9 @@ I build AI features where the model reads, explains and picks a next step, and o
 **What every project shares**
 
 - **The model never calculates.** Python computes money, tax, ratios and SQL results. The model reads documents, writes queries over a fixed set of views, and explains the result.
-- **Every claim is checked before the user sees it.** Quotes must appear in the source, cited articles must be in force on the date asked about, and every number must match the query result. Sentences that fail are removed.
+- **Checks depend on the task.** Loan Review checks extracted values against document quotes. PPh 21 checks cited articles against the requested month. Sales checks numbers against query results. Wallet evaluations compare customer replies with what the backend actually did.
 - **Permissions live on the server.** The customer or tenant comes from a token or a database login, never from tool arguments or model output.
-- **Evaluation decides changes.** Each change is re-run on the same question set and compared with the previous run, including cost and latency.
+- **Evaluation guides design decisions.** I compare alternatives on the same cases and report accuracy, cost and latency where measured. The project reports identify which version was tested and which fixes still need a new run.
 
 ---
 
@@ -37,8 +37,8 @@ Python · LangGraph · FastAPI · OpenTelemetry · OpenRouter structured output 
 Answers Indonesian payroll tax questions with the rules in force in the month asked about, and cites the articles. The rules changed on 1 January 2024, so the same salary can have a different deduction a month apart.
 
 - Retrieval filters articles by effective date before searching. Without the filter, **38 of 90** search results did not apply to the month asked about.
-- Deductions were correct to the rupiah on **9 of 9** questions. Rule answers scored 13 of 14 on development questions and 7 of 10 on new ones, short of the 90% target, and the README shows the failures.
-- RAG changes are compared with a full-context baseline by a judge calibrated against human labels.
+- On 20 held-out payroll rule questions run three times per method, RAG produced **36/60 (60%)** correct, supported answers. Giving the model every article in force produced **45/60 (75%)**. Both fell short of the 90% target.
+- Full context cost about **74% more per answer** on average, excluding embeddings and grading. The same judge, calibrated against human labels, graded both methods. [Held-out evaluation](https://github.com/ihsanfarabi/pph21-assistant#do-64-articles-need-rag)
 
 Python · FastAPI · Azure OpenAI · Azure AI Search · OpenRouter judge
 
