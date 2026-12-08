@@ -47,7 +47,7 @@ Python · FastAPI · Azure OpenAI · Azure AI Search · OpenRouter judge
 Small business owners ask sales questions in Indonesian. The agent writes one SQL query over verified metric views and shows the table behind every number.
 
 - Tenant isolation is enforced by PostgreSQL. Each tenant has its own read-only login, row-level security keys on that login, and the views run with the caller's rights. A SQLGlot guard checks every query before it runs.
-- On 80 questions run three times each, querying metric views answered **219 of 219** numeric questions correctly, compared with 132 of 219 when querying raw tables, at under a fifth of the cost.
+- On 80 questions run three times each, querying metric views answered **219 of 219** numeric runs correctly, compared with 132 of 219 when querying raw tables, at under a fifth of the cost.
 - Ambiguous questions got a clarifying question in **39 of 39** runs.
 
 Python · PostgreSQL 17 · SQLGlot · FastAPI · OpenTelemetry · Docker Compose
