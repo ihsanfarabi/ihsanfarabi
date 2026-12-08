@@ -28,6 +28,7 @@ Reviews synthetic Indonesian unsecured-loan applications from payslips and a ban
 - Over 96 runs: **99.8%** of critical fields exactly right, **60 of 60** planted discrepancies caught, **0** wrong auto-approvals and **0 of 36** false flags.
 - State is saved in SQLite, so after a crash the workflow resumes where it stopped. Tests check that it never disburses twice or pays twice for a model answer it already stored, and that a second click on the same decision gets a 409.
 - After tracing every node and model call with OpenTelemetry, extraction was parallelized and median time to a decision fell from 32.1 s to 16.4 s. The p95 is still above the 30 s goal, and the README explains why.
+- [Try the live demo](https://loan-review-agent.whitecoast-2986f0bb.southeastasia.azurecontainerapps.io/) with a built-in applicant and recorded model answers.
 
 Python · LangGraph · FastAPI · OpenTelemetry · OpenRouter structured output · Docker
 
