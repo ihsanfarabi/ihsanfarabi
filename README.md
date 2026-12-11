@@ -16,7 +16,7 @@ I build AI features where the model reads, explains and picks a next step, and o
 A support agent for e-wallet customers that investigates failed transfers and requests refunds. The backend decides whether to credit the balance or escalate to staff.
 
 - The tools are exposed over **authenticated MCP (Streamable HTTP)**. The customer comes from the bearer token, not from tool arguments, and the agent can also be used from Claude Code.
-- **70 of 72** evaluation conversations passed over MCP, and **12 of 12** access-control and prompt-injection runs passed.
+- **72 of 72** evaluation conversations passed over MCP with Muse Ember 1.1, and **12 of 12** access-control and prompt-injection runs passed.
 - [Interactive replay in the browser](https://ihsanfarabi.github.io/wallet-support-agent/refund-replay.html), no API key needed.
 
 Python · FastAPI · MCP · OpenRouter tool calling · React · SQLite
